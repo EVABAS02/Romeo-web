@@ -6,12 +6,8 @@ import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { name: "Accueil", href: "#accueil" },
-  { name: "À propos", href: "#a-propos" },
   { name: "Parcours", href: "#parcours" },
-  { name: "Enseignement", href: "#enseignement" },
-  { name: "Compétences", href: "#competences" },
   { name: "Cours & Épreuves", href: "#cours-epreuves" },
-  { name: "Témoignages", href: "#temoignages" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -77,13 +73,13 @@ export default function Navbar() {
         </Link>
 
         {/* Navigation Desktop */}
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 transform items-center space-x-2.5 lg:flex xl:space-x-5">
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 transform items-center space-x-6 lg:flex xl:space-x-8">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
               onClick={() => setActiveLink(link.href)}
-              className={`group relative whitespace-nowrap py-2 text-xs font-medium transition-colors duration-200 xl:text-sm ${
+              className={`group relative whitespace-nowrap py-2 text-sm font-medium transition-colors duration-200 ${
                 activeLink === link.href
                   ? "text-emerald-600"
                   : "text-slate-600 hover:text-emerald-600"
