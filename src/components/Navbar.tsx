@@ -72,17 +72,17 @@ export default function Navbar() {
           Edouard <span className="text-emerald-600">Roméo</span>
         </Link>
 
-        {/* Navigation Desktop */}
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 transform items-center space-x-6 lg:flex xl:space-x-8">
+        {/* Navigation Desktop - Liens agrandis */}
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 transform items-center space-x-8 lg:flex xl:space-x-10">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
               onClick={() => setActiveLink(link.href)}
-              className={`group relative whitespace-nowrap py-2 text-sm font-medium transition-colors duration-200 ${
+              className={`group relative whitespace-nowrap py-2 text-base font-semibold transition-colors duration-200 ${
                 activeLink === link.href
                   ? "text-emerald-600"
-                  : "text-slate-600 hover:text-emerald-600"
+                  : "text-slate-700 hover:text-emerald-600"
               }`}
             >
               {link.name}
@@ -123,7 +123,7 @@ export default function Navbar() {
           id="mobile-navigation"
           className="border-b border-slate-100 bg-white/95 px-6 pb-6 pt-3 shadow-[0_10px_25px_-20px_rgba(15,23,42,0.3)] backdrop-blur-md lg:hidden"
         >
-          <nav className="space-y-1.5">
+          <nav className="space-y-2">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -132,10 +132,10 @@ export default function Navbar() {
                   setIsOpen(false);
                   setActiveLink(link.href);
                 }}
-                className={`block rounded-xl px-3 py-2.5 font-medium transition-colors duration-200 ${
+                className={`block rounded-xl px-4 py-3 text-base font-semibold transition-colors duration-200 ${
                   activeLink === link.href
                     ? "bg-emerald-50 text-emerald-700"
-                    : "text-slate-600 hover:bg-slate-50 hover:text-emerald-600"
+                    : "text-slate-700 hover:bg-slate-50 hover:text-emerald-600"
                 }`}
               >
                 {link.name}

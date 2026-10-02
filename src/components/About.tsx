@@ -51,9 +51,9 @@ export default function About() {
           {/* Citation d'accroche */}
           <div className="mx-auto mb-14 max-w-4xl text-center sm:mb-16">
             <blockquote className="text-2xl font-extrabold leading-snug tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
-              &ldquo;Les mathématiques ne sont pas une punition.{" "}
+            Les mathématiques ne sont pas une punition,
               <br className="hidden sm:inline" />
-              Ce sont des outils pour comprendre le monde.&rdquo;
+              Ce sont des outils pour comprendre le monde
             </blockquote>
 
             <div className="mx-auto mt-6 h-1 w-16 rounded-full bg-emerald-600" />

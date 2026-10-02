@@ -88,7 +88,7 @@ export default function Competences() {
     <section
       ref={sectionRef}
       id="competences"
-      className="relative overflow-hidden bg-slate-50 py-20 sm:py-24 lg:py-28"
+      className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28"
     >
       <div
         className={`transition-all duration-700 ease-out ${

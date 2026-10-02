@@ -5,7 +5,7 @@ export default function Hero() {
   return (
     <section
       id="accueil"
-      className="relative overflow-hidden scroll-mt-20 pb-16 pt-8 md:pb-24 md:pt-16"
+      className="relative overflow-hidden bg-white scroll-mt-20 pb-16 pt-8 md:pb-24 md:pt-16"
     >
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
@@ -23,6 +23,7 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
+              {/* Bouton : vert plein */}
               <Link
                 href="#parcours"
                 className="rounded-full bg-emerald-700 px-8 py-3.5 font-medium text-white shadow-sm transition-all duration-200 hover:bg-emerald-800 hover:shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
@@ -30,9 +31,10 @@ export default function Hero() {
                 Découvrir mon parcours
               </Link>
 
+              {/* Bouton : contour vert, fond transparent */}
               <Link
                 href="#contact"
-                className="rounded-full border-2 border-black bg-black px-8 py-3.5 font-medium text-white shadow-sm transition-all duration-200 hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+                className="rounded-full border-2 border-emerald-700 bg-transparent px-8 py-3.5 font-medium text-emerald-700 shadow-sm transition-all duration-200 hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
               >
                 Me contacter
               </Link>

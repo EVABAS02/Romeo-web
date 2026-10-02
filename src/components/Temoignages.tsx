@@ -246,7 +246,7 @@ export default function Temoignages() {
     <section
       id="temoignages"
       ref={sectionRef}
-      className="relative bg-slate-50/50 py-20 text-slate-900"
+      className="relative bg-white py-20 text-slate-900"
     >
       <div
         className={`mx-auto max-w-7xl transform px-6 transition-all duration-700 ease-out ${
