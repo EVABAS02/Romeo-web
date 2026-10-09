@@ -9,8 +9,8 @@ export default function Hero() {
     >
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          {/* Colonne gauche */}
-          <div className="space-y-6 animate-entrance lg:col-span-7">
+          {/* Colonne gauche (Texte) : en bas sur mobile (order-2), à gauche sur desktop (lg:col-span-7 lg:order-1) */}
+          <div className="space-y-6 animate-entrance order-2 lg:col-span-7 lg:order-1">
             <h1 className="text-2xl font-extrabold leading-tight tracking-tight text-black sm:text-3xl lg:text-4xl">
               Professeur certifié de Mathématiques
             </h1>
@@ -55,9 +55,9 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Colonne droite : Photo & Formules mathématiques discrètes */}
+          {/* Colonne droite (Photo & Formules) : en haut sur mobile (order-1), à droite sur desktop (lg:col-span-5 lg:order-2) */}
           <div
-            className="flex justify-center animate-entrance lg:col-span-5 lg:justify-end"
+            className="flex justify-center animate-entrance order-1 lg:col-span-5 lg:order-2 lg:justify-end"
             style={{ animationDelay: "0.2s" }}
           >
             <div className="relative w-full max-w-md">
