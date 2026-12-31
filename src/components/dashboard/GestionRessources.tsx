@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { db } from "../../lib/firebase";
+import { auth, db } from "../../lib/firebase";
 import {
   collection,
   addDoc,
@@ -13,6 +13,7 @@ import {
   orderBy,
   Timestamp,
 } from "firebase/firestore";
+import { getIdToken } from "firebase/auth";
 import { UploadDropzone } from "../../lib/uploadthing";
 
 export type TypeRessource = "cours" | "epreuve";
@@ -198,6 +199,11 @@ export default function GestionRessources() {
             </label>
             <UploadDropzone
               endpoint="ressourceUploader"
+              headers={async (): Promise<Record<string, string>> => {
+                const utilisateur = auth.currentUser;
+                if (!utilisateur) return {};
+                return { Authorization: `Bearer ${await getIdToken(utilisateur)}` };
+              }}
               onClientUploadComplete={(res) => {
                 const filesFormatted = res.map((f) => ({
                   url: f.url,

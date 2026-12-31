@@ -1,5 +1,5 @@
 import { createUploadthing, type FileRouter } from "uploadthing/next";
-import { auth } from "../../../lib/firebase";
+import { requeteVientDeLAdmin } from "../../../lib/verifierAdmin";
 
 const f = createUploadthing();
 
@@ -8,14 +8,18 @@ export const ourFileRouter = {
     image: { maxFileSize: "8MB", maxFileCount: 10 },
     pdf: { maxFileSize: "16MB", maxFileCount: 10 },
   })
-    .middleware(async () => {
-      const user = auth.currentUser;
-      if (!user) throw new Error("Non autorisé");
-      return { userId: user.uid };
+    // Le contrôle se fait sur le serveur avec le jeton envoyé par le dashboard.
+    // L'ancien test utilisait auth.currentUser, qui n'existe que dans le navigateur.
+    .middleware(async ({ req }) => {
+      const estAdmin = await requeteVientDeLAdmin(req);
+
+      if (!estAdmin) {
+        throw new Error("Non autorisé");
+      }
+
+      return {};
     })
-    .onUploadComplete(async ({ file }) => {
-      // Upload réussi
-    }),
+    .onUploadComplete(async () => {}),
 } satisfies FileRouter;
 
 export type OurFileRouter = typeof ourFileRouter;
