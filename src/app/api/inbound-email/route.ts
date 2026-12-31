@@ -1,8 +1,55 @@
 import { NextResponse } from "next/server";
+import { timingSafeEqual } from "node:crypto";
 import { adminDb } from "../../../lib/firebaseAdmin";
+
+const MESSAGE_MAX = 5000;
+
+/**
+ * Brevo ne signe pas ses webhooks : on protège l'adresse avec un secret
+ * placé dans l'URL du webhook (?token=...) ou dans l'en-tête x-webhook-secret.
+ */
+function secretValide(req: Request): boolean {
+  const attendu = process.env.BREVO_INBOUND_WEBHOOK_SECRET;
+
+  if (!attendu) {
+    return false;
+  }
+
+  const recu =
+    new URL(req.url).searchParams.get("token") ||
+    req.headers.get("x-webhook-secret") ||
+    "";
+
+  const a = Buffer.from(recu);
+  const b = Buffer.from(attendu);
+
+  return a.length === b.length && timingSafeEqual(a, b);
+}
 
 export async function POST(req: Request) {
   try {
+    // ============================================================
+    // 0. SECRET DU WEBHOOK
+    // ============================================================
+
+    if (!process.env.BREVO_INBOUND_WEBHOOK_SECRET) {
+      console.error(
+        "[INBOUND_EMAIL] BREVO_INBOUND_WEBHOOK_SECRET n'est pas configurée."
+      );
+
+      return NextResponse.json(
+        { error: "Webhook non configuré." },
+        { status: 503 }
+      );
+    }
+
+    if (!secretValide(req)) {
+      return NextResponse.json(
+        { error: "Accès refusé." },
+        { status: 401 }
+      );
+    }
+
     // ============================================================
     // 1. FIREBASE ADMIN
     // ============================================================
@@ -23,11 +70,6 @@ export async function POST(req: Request) {
     // ============================================================
 
     const body = await req.json();
-
-    console.log(
-      "📩 EMAIL ENTRANT REÇU DE BREVO :",
-      JSON.stringify(body, null, 2)
-    );
 
     /*
      * Brevo peut envoyer :
@@ -123,6 +165,8 @@ export async function POST(req: Request) {
           .trim();
       }
 
+      messageText = messageText.slice(0, MESSAGE_MAX);
+
       // ----------------------------------------------------------
       // VÉRIFICATIONS
       // ----------------------------------------------------------
@@ -136,16 +180,10 @@ export async function POST(req: Request) {
       }
 
       if (!messageText) {
-        console.warn(
-          `⚠️ Email entrant ignoré : message vide (${senderEmail}).`
-        );
+        console.warn("⚠️ Email entrant ignoré : message vide.");
 
         continue;
       }
-
-      console.log(
-        `📨 Réponse reçue de ${senderEmail}`
-      );
 
       // ==========================================================
       // 4. CHERCHER LA CONVERSATION EXISTANTE
@@ -162,10 +200,6 @@ export async function POST(req: Request) {
       // ==========================================================
 
       if (conversationsSnapshot.empty) {
-        console.log(
-          `🆕 Aucune conversation trouvée pour ${senderEmail}.`
-        );
-
         const conversationRef = adminDb
           .collection("conversations")
           .doc();
