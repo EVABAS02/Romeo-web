@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
-import { adminAuth } from "../../../lib/firebaseAdmin";
-
-const ADMIN_UID = "Xp9PJehVALcSvDZCuWA0YTUJd672";
+import { requeteVientDeLAdmin } from "../../../lib/verifierAdmin";
 
 const INBOUND_REPLY_DOMAIN =
   process.env.BREVO_INBOUND_REPLY_DOMAIN || "";
@@ -20,16 +18,6 @@ export async function POST(req: Request) {
     // ============================================================
     // 1. VÉRIFICATION DE LA CONFIGURATION SERVEUR
     // ============================================================
-
-    if (!adminAuth) {
-      return NextResponse.json(
-        {
-          error:
-            "Configuration serveur d'authentification indisponible.",
-        },
-        { status: 500 }
-      );
-    }
 
     if (!process.env.BREVO_API_KEY) {
       return NextResponse.json(
@@ -55,14 +43,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const idToken = authHeader.substring(7);
-
-    const decodedToken = await adminAuth.verifyIdToken(
-      idToken,
-      true
-    );
-
-    if (decodedToken.uid !== ADMIN_UID) {
+    if (!(await requeteVientDeLAdmin(req))) {
       return NextResponse.json(
         {
           error: "Accès administrateur refusé.",

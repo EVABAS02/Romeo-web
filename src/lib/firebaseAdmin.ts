@@ -5,7 +5,6 @@ import {
   initializeApp,
 } from "firebase-admin/app";
 
-import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 
 const projectId =
@@ -53,15 +52,6 @@ function getFirebaseAdminApp() {
 
 const adminApp =
   getFirebaseAdminApp();
-
-/**
- * Firebase Admin Authentication
- *
- * Utilisé uniquement côté serveur.
- */
-export const adminAuth = adminApp
-  ? getAuth(adminApp)
-  : null;
 
 /**
  * Firebase Admin Firestore
