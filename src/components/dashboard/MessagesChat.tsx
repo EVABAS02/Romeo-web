@@ -34,6 +34,10 @@ export default function MessagesChat({
   const [messages, setMessages] = useState<MessageItem[]>([]);
   const [replyText, setReplyText] = useState("");
   const [sending, setSending] = useState(false);
+  const [statutEnvoi, setStatutEnvoi] = useState<{
+    type: "succes" | "erreur";
+    texte: string;
+  } | null>(null);
 
   // Modification d'un message
   const [editingMsgId, setEditingMsgId] = useState<string | null>(null);
@@ -198,6 +202,7 @@ export default function MessagesChat({
    */
   const handleSelect = (conversation: Conversation) => {
     setSelectedConv(conversation);
+    setStatutEnvoi(null);
 
     if (onSelectConv) {
       onSelectConv(conversation.id);
@@ -236,6 +241,7 @@ export default function MessagesChat({
     }
 
     setSending(true);
+    setStatutEnvoi(null);
 
     try {
       /**
@@ -327,9 +333,10 @@ export default function MessagesChat({
        */
       setReplyText("");
 
-      console.log(
-        "Réponse enregistrée et email envoyé avec succès."
-      );
+      setStatutEnvoi({
+        type: "succes",
+        texte: `Email envoyé à ${selectedConv.email}.`,
+      });
     } catch (error) {
       console.error(
         "Erreur lors de l'envoi de la réponse :",
@@ -340,11 +347,14 @@ export default function MessagesChat({
        * Si Firestore a accepté le message mais
        * que l'email échoue, le message reste dans le chat.
        */
-      alert(
-        error instanceof Error
-          ? error.message
-          : "Une erreur est survenue lors de l'envoi."
-      );
+      setStatutEnvoi({
+        type: "erreur",
+        texte:
+          (error instanceof Error
+            ? error.message
+            : "Une erreur est survenue lors de l'envoi.") +
+          " Le message reste visible dans le chat, mais l'email n'est pas parti.",
+      });
     } finally {
       setSending(false);
     }
@@ -707,6 +717,19 @@ export default function MessagesChat({
             <div ref={messagesEndRef} />
 
           </div>
+
+          {statutEnvoi && (
+            <div
+              role="status"
+              className={`border-t px-4 py-2 text-xs font-semibold ${
+                statutEnvoi.type === "succes"
+                  ? "border-emerald-100 bg-emerald-50 text-emerald-800"
+                  : "border-red-100 bg-red-50 text-red-700"
+              }`}
+            >
+              {statutEnvoi.texte}
+            </div>
+          )}
 
           {/* FORMULAIRE */}
           <form
